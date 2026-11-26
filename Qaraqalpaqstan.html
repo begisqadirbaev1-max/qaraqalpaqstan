@@ -10,165 +10,44 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --kk-blue: #0072CE;
+      --kk-red: #D9232E;
+      --kk-green: #1B9E4B;
+      --kk-gold: #D4AF37;
+    }
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       background-color: #f8fafc;
       color: #0f172a;
       scroll-behavior: smooth;
-      margin: 0;
     }
     .font-display {
       font-family: 'Cinzel', serif;
     }
+    .kk-pattern {
+      background-image: radial-gradient(rgba(0, 114, 206, 0.08) 1px, transparent 1px),
+                        radial-gradient(rgba(27, 158, 75, 0.08) 1px, #f8fafc 1px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
     .glass-card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(226, 232, 240, 0.9);
     }
     .tab-active {
-      background: #0072CE;
-      color: #ffffff;
+      background: linear-gradient(135deg, #0072CE, #0284c7);
+      color: white;
+      box-shadow: 0 4px 14px rgba(0, 114, 206, 0.25);
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col bg-slate-50">
+<body class="kk-pattern min-h-screen flex flex-col">
 
-  <!-- TOP LANGUAGE & ENTRY BAR (ALWAYS VISIBLE) -->
-  <div id="topLangBar" class="bg-slate-900 text-white border-b border-slate-800 px-4 py-2.5">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
-      <div class="flex items-center gap-2">
-        <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-        <span class="font-semibold">QARAQALPAQSTAN RESPUBLIKASI</span>
-        <span class="text-slate-400">• @Be1s25</span>
-      </div>
-      <div class="flex items-center gap-1.5">
-        <button type="button" onclick="enterSite('kaa')" class="px-2.5 py-1 rounded-lg bg-[#0072CE] text-white font-bold">QAA</button>
-        <button type="button" onclick="enterSite('uz')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-teal-600 text-white font-bold">UZ</button>
-        <button type="button" onclick="enterSite('ru')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-blue-700 text-white font-bold">RU</button>
-        <button type="button" onclick="enterSite('en')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-indigo-600 text-white font-bold">EN</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- START LOBBY CARD (NORMAL FLOW BLOCK, NOT FIXED) -->
-  <section id="startLobby" class="max-w-3xl w-full mx-auto px-4 py-8">
-    <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-10 text-center shadow-xl text-white">
-      <div class="mx-auto w-52 sm:w-64 rounded-xl overflow-hidden border-2 border-slate-700 mb-6">
-        <svg viewBox="0 0 300 180" class="w-full h-auto block">
-          <rect width="300" height="58" fill="#0072CE"/>
-          <rect y="58" width="300" height="4" fill="#FFFFFF"/>
-          <rect y="62" width="300" height="4" fill="#D9232E"/>
-          <rect y="66" width="300" height="48" fill="#F4C430"/>
-          <rect y="114" width="300" height="4" fill="#D9232E"/>
-          <rect y="118" width="300" height="4" fill="#FFFFFF"/>
-          <rect y="122" width="300" height="58" fill="#1B9E4B"/>
-          <circle cx="48" cy="29" r="14" fill="#FFFFFF"/>
-          <circle cx="53" cy="29" r="11.5" fill="#0072CE"/>
-          <g fill="#FFFFFF" transform="translate(72, 16)">
-            <polygon points="6,0 7.5,4.2 12,4.2 8.4,6.8 9.8,11 6,8.4 2.2,11 3.6,6.8 0,4.2 4.5,4.2" transform="translate(16,0)"/>
-            <polygon points="6,0 7.5,4.2 12,4.2 8.4,6.8 9.8,11 6,8.4 2.2,11 3.6,6.8 0,4.2 4.5,4.2" transform="translate(34,0)"/>
-            <polygon points="6,0 7.5,4.2 12,4.2 8.4,6.8 9.8,11 6,8.4 2.2,11 3.6,6.8 0,4.2 4.5,4.2" transform="translate(0,15)"/>
-            <polygon points="6,0 7.5,4.2 12,4.2 8.4,6.8 9.8,11 6,8.4 2.2,11 3.6,6.8 0,4.2 4.5,4.2" transform="translate(18,15)"/>
-            <polygon points="6,0 7.5,4.2 12,4.2 8.4,6.8 9.8,11 6,8.4 2.2,11 3.6,6.8 0,4.2 4.5,4.2" transform="translate(36,15)"/>
-          </g>
-        </svg>
-      </div>
-
-      <h1 class="font-display text-2xl sm:text-4xl font-bold tracking-wide mb-2">
-        QARAQALPAQSTAN RESPUBLIKASI
-      </h1>
-      <p class="text-slate-400 text-sm sm:text-base mb-8">
-        Tildi tańlań • Tilni tanlang • Выберите язык • Choose your language
-      </p>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl mx-auto">
-        <button type="button" onclick="enterSite('kaa')" class="flex items-center gap-4 p-4 rounded-2xl bg-slate-800 hover:bg-[#0072CE] border border-slate-700 transition text-left">
-          <div class="w-12 h-8 rounded overflow-hidden shrink-0 border border-white/20">
-            <svg viewBox="0 0 60 36" class="w-full h-full">
-              <rect width="60" height="11" fill="#0072CE"/>
-              <rect y="11" width="60" height="1.5" fill="#D9232E"/>
-              <rect y="12.5" width="60" height="11" fill="#F4C430"/>
-              <rect y="23.5" width="60" height="1.5" fill="#D9232E"/>
-              <rect y="25" width="60" height="11" fill="#1B9E4B"/>
-            </svg>
-          </div>
-          <div>
-            <div class="text-white font-bold text-base">Qaraqalpaqsha</div>
-            <div class="text-slate-400 text-xs">Mámleketlik til</div>
-          </div>
-        </button>
-
-        <button type="button" onclick="enterSite('uz')" class="flex items-center gap-4 p-4 rounded-2xl bg-slate-800 hover:bg-teal-600 border border-slate-700 transition text-left">
-          <div class="w-12 h-8 rounded overflow-hidden shrink-0 border border-white/20">
-            <svg viewBox="0 0 60 36" class="w-full h-full">
-              <rect width="60" height="11" fill="#0099B5"/>
-              <rect y="11" width="60" height="1.5" fill="#CE1126"/>
-              <rect y="12.5" width="60" height="11" fill="#FFFFFF"/>
-              <rect y="23.5" width="60" height="1.5" fill="#CE1126"/>
-              <rect y="25" width="60" height="11" fill="#1EB53A"/>
-            </svg>
-          </div>
-          <div>
-            <div class="text-white font-bold text-base">O‘zbekcha</div>
-            <div class="text-slate-400 text-xs">Davlat tili</div>
-          </div>
-        </button>
-
-        <button type="button" onclick="enterSite('ru')" class="flex items-center gap-4 p-4 rounded-2xl bg-slate-800 hover:bg-blue-700 border border-slate-700 transition text-left">
-          <div class="w-12 h-8 rounded overflow-hidden shrink-0 border border-white/20">
-            <svg viewBox="0 0 60 36" class="w-full h-full">
-              <rect width="60" height="12" fill="#FFFFFF"/>
-              <rect y="12" width="60" height="12" fill="#0039A6"/>
-              <rect y="24" width="60" height="12" fill="#D52B1E"/>
-            </svg>
-          </div>
-          <div>
-            <div class="text-white font-bold text-base">Русский</div>
-            <div class="text-slate-400 text-xs">Язык межнац. общения</div>
-          </div>
-        </button>
-
-        <button type="button" onclick="enterSite('en')" class="flex items-center gap-4 p-4 rounded-2xl bg-slate-800 hover:bg-indigo-600 border border-slate-700 transition text-left">
-          <div class="w-12 h-8 rounded overflow-hidden shrink-0 border border-white/20">
-            <svg viewBox="0 0 60 36" class="w-full h-full">
-              <rect width="60" height="36" fill="#012169"/>
-              <path d="M0,0 L60,36 M60,0 L0,36" stroke="#FFFFFF" stroke-width="6"/>
-              <path d="M0,0 L60,36 M60,0 L0,36" stroke="#C8102E" stroke-width="3"/>
-              <path d="M30,0 V36 M0,18 H60" stroke="#FFFFFF" stroke-width="10"/>
-              <path d="M30,0 V36 M0,18 H60" stroke="#C8102E" stroke-width="6"/>
-            </svg>
-          </div>
-          <div>
-            <div class="text-white font-bold text-base">English</div>
-            <div class="text-slate-400 text-xs">International language</div>
-          </div>
-        </button>
-      </div>
-
-      <div class="mt-8 text-xs text-slate-400">
-        Administrator: <span class="text-white font-semibold">Be1s25</span> (<a href="https://t.me/Be1s25" target="_blank" rel="noopener" class="text-sky-400 hover:underline">@Be1s25</a>)
-      </div>
-    </div>
-  </section>
-
-  <!-- PORTAL SHELL (HIDDEN UNTIL LANGUAGE SELECTED) -->
-  <div id="portalShell" class="hidden flex-1 flex flex-col">
-    <header class="sticky top-0 z-30 bg-white border-b border-slate-200 shadow-sm">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5">
-          <span class="font-display font-bold text-slate-900 text-sm sm:text-base">QARAQALPAQSTAN</span>
-          <span id="activeLangBadge" class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 text-[11px] font-bold">QAA</span>
-        </div>
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="backToLobby()" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
-            Til tańlaw
-          </button>
-          <button type="button" onclick="openEditorModal()" class="px-3 py-1 rounded-lg bg-slate-900 text-amber-400 text-xs font-bold">
-            🔐 Redaktor
-          </button>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-1 overflow-x-auto px-4 py-2 bg-slate-50 border-t border-slate-200 text-xs font-semibold text-slate-700 whitespace-nowrap">
-        <a href="#tariyx" data-i18n="nav_history" class="px-2.5 py-1 rounded-md bg-white border border-slate-200">Tariyx</a>
-        <a href="#atababalar" data-i18n="nav_ancestors" class="px-2.5 py-1 rounded-md bg-white border border-slate-200">Ata-babalar</a>
-        <a href="#til" data-i18n="nav_language" class="px-2.5 py-1 rounded-md bg-white border border-slate-200">Til</a>
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <a href="#hero" class="flex items-center gap-3 shrink-0">
+        <div class="w-10 h-6 rounded shadow-sm overflow-hidden border border-slate-200">
+          <svg viewBox="0 0 6
