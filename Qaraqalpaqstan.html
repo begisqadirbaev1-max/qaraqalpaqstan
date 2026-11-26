@@ -3,51 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Qaraqalpaqstan — Tariyx, Mádeniyat hám Rawajlanıw</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>Qaraqalpaqstan Respublikası — Rásmiy Tariyxıy hám Málimleme Portalı</title>
   <style>
     :root {
-      --kk-blue: #0072CE;
-      --kk-red: #D9232E;
-      --kk-green: #1B9E4B;
-      --kk-gold: #D4AF37;
+      --primary: #0077b6;
+      --secondary: #0096c7;
+      --accent: #2a9d8f;
+      --gold: #e9c46a;
+      --danger: #e63946;
+      --bg: #f4f7f9;
+      --card: #ffffff;
+      --text: #1d3557;
+      --muted: #5c6b73;
+      --border: #dce4ec;
     }
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: #f8fafc;
-      color: #0f172a;
-      scroll-behavior: smooth;
-    }
-    .font-display {
-      font-family: 'Cinzel', serif;
-    }
-    .kk-pattern {
-      background-image: radial-gradient(rgba(0, 114, 206, 0.08) 1px, transparent 1px),
-                        radial-gradient(rgba(27, 158, 75, 0.08) 1px, #f8fafc 1px);
-      background-size: 32px 32px;
-      background-position: 0 0, 16px 16px;
-    }
-    .glass-card {
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(226, 232, 240, 0.9);
-    }
-    .tab-active {
-      background: linear-gradient(135deg, #0072CE, #0284c7);
-      color: white;
-      box-shadow: 0 4px 14px rgba(0, 114, 206, 0.25);
-    }
-  </style>
-</head>
-<body class="kk-pattern min-h-screen flex flex-col">
 
-  <!-- TOP NAVIGATION BAR -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
-      <a href="#hero" class="flex items-center gap-3 shrink-0">
-        <div class="w-10 h-6 rounded shadow-sm overflow-hidden border border-slate-200">
-          <svg viewBox="0 0 6
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+
+    /* LOBBY OVERLAY */
+    #lobby {
+      position: fixed; inset: 0; z-index: 9999;
+      background: linear-gradient(135deg, #023e8a, #0077b6, #2a9d8f);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color
+
